@@ -1,0 +1,68 @@
+{% extends 'Base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+    {%load static%}
+
+<style>
+   .box{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 20px;
+    }
+
+    .box>div {
+ width: 600px;
+  height: auto;
+  background-color: white;
+/*  border: 1px solid;*/
+  padding: 10px;
+  box-shadow: 5px 10px #888888;
+  border-radius: 10px;
+}
+
+
+</style>
+<div style="background-image:  url('/media/bg1.jpg'); background-repeat:no-repeat;background-size:cover;  height:858px; width:100%;">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+<div class="box">
+       <div>
+        <h1>Post A Feedback/Query</h1>
+        <hr>
+    
+            <form method="POST" action="/give_feedback/" enctype="multipart/form-data">
+                {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="form-check-label">Ask Your Queries</label>
+                </div>
+                <br>
+
+                <div class="col-md-12">
+                    <textarea rows="5" class="form-control" name="feedback"></textarea>
+                </div>
+            </div>
+            <br>
+
+            <div class="row">
+                <div style="text-align:center;" class="col-md-12">
+                    <input class="btn btn-secondary" type="submit" value="Post Feedback">
+                </div>
+            </div>
+            </form>
+       
+       </div>
+    </div>
+</div>
+{% endblock %}

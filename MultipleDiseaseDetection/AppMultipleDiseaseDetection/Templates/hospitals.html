@@ -1,0 +1,292 @@
+{% extends 'Base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+    {%load static%}
+    
+<div style="background-image:  url('/media/bg1.jpg'); background-repeat:no-repeat;background-size:cover;  height:900px; width:100%;">
+  
+<br>
+
+
+
+
+
+
+
+
+
+
+<div class="container" style="background-color:rgba(255, 255, 245, 0.3); height: 650px;">
+    <center><h1 style="color: black;text-decoration: underline;">Lab Test</h1></center>
+
+    <div style="text-align: right; padding-right: 20px;">
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Add Hospitals
+</button>
+
+    </div>
+    <div class="container">
+        <table class="table table-hover" style="background-color: transparent;">
+            <thead>
+                <tr>
+                    <th>Hospital ID</th>
+                    <th>Hospital Name</th>
+                    <th>Contact Number</th>
+                    <th>Emergency Number</th>
+                    <th>Specialties</th>
+                    <th align="text-center" colspan="2">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+
+
+
+                {% for i in data %}
+                <tr>
+                  <td>{{ i.id }}</td>
+                  <td>{{ i.hospital_name}}</td>
+                    <td>{{ i.contact_number }}</td>
+                    <td>{{ i.emergency_contact }}</td>
+
+                    <td>{{ i.specialties }}</td>
+                                       
+                    <td>
+                   <input type="button" class="btn btn-success" data-ids="{{ i.id }}"
+    data-test-type="{{ i.hospital_name }}"
+    data-sub-test-type="{{ i.contact_number }}"
+    data-price="{{ i.emergency_contact }}"
+    data-description="{{ i.specialties }}"
+    data-sample-type="{{ i.address }}"
+    data-test-duration="{{ i.State }}"
+    data-preparation-instructions="{{ i.City }}"
+    data-is-active="{{ i.Area }}"
+    data-is-actives="{{ i.website }}"
+       value="Update" onclick="Update(this)"></td>
+<td>
+    <input type="button" class="btn btn-danger" 
+            data-id="{{ i.id }}"value="Delete" onclick="delete_modal(this)" >
+</td>
+         </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+  <!-- Modal -->
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:yellow;text-align: center;">
+       <center> <h1 class="modal-title fs-5" id="exampleModalLabel" style="text-align:center;">Add Hospitals</h1></center>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="background-color:yellow;">
+         <form method="POST" action="/hospitals/" enctype="multipart/form-data">
+      {% csrf_token %}
+        <div class="input-group input-group-lg">
+            <span class="input-group-text" id="inputGroup-sizing-lg" style="color:black;background-color:blue;">Hospital Name</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" name="hospital_name">
+        </div>
+        <br>
+        <div class="input-group input-group-lg">
+            <input type="text" class="form-control" placeholder="Contact Number" name="contact_number" aria-label="Username" >
+            <span class="input-group-text" style="color:black;background-color:blue;"><img src="/media/phone.png" height="30px" width="30px"></span>
+            <input type="text" class="form-control" placeholder="Emergency Number" aria-label="Server" name="emergency_contact">
+        </div>
+        <br>
+ <div class="input-group input-group-lg">
+            <span class="input-group-text" id="inputGroup-sizing-lg" style="color:black;background-color:blue;">Address</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" name="address">
+        </div> 
+        <br>
+        <div class="input-group input-group-lg">
+  <input type="text" aria-label="First name" placeholder="Area" class="form-control" name="Area">
+  <input type="text" aria-label="First name" placeholder="City" class="form-control" name="City">
+  <input type="text" aria-label="Last name" placeholder = "State" class="form-control" name="State">
+</div>
+     
+      <br>
+      <div class="input-group input-group-lg">
+            <span class="input-group-text" id="inputGroup-sizing-lg" style="color:black;background-color:blue;">Speciality</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" name="specialties">
+        </div>
+        <br>
+        <div class="input-group input-group-lg">
+            <span class=" input-group-text" id="inputGroup-sizing-lg" style="color:black;background-color:blue;"><img src="/media/url.png" height="30px" width="30px"></span>
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" placeholder="Hospital Website Link" name="website">
+        </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <input type="submit" class="btn btn-primary" value="Add">
+      </div>
+  </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="/delete_test/" enctype="multipart/form-data">
+    {% csrf_token %}
+                Are you sure you want to delete this item?
+                <input type="text" name="id" id="modalId" class="form-control" readonly>
+               
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <input type="submit" class="btn btn-danger" class="form-control" value="Delete">
+
+            </div>
+        </div>
+    </form>
+    </div>
+</div>
+</div>
+</div>
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> <!-- Added modal-lg class for larger width -->
+        <div class="modal-content" style="background-color: #f5f5f5;width:500px "> <!-- Custom background color -->
+<div style="margin: 20px;"> 
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">Update LabTest Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+ <form method="POST" action="/update_Test/" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="modalId" class="form-label">ID:</label>
+           <input type="text" name="modalId" id="modalId" class="form-control"  readonly>
+    </div>
+    <div class="mb-3">
+        <label for="modalTestType" class="form-label">Test Type:</label>
+        <input type="text" name="test_type" id="modalTestType" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label for="modalSubTestType" class="form-label">Sub Test Type:</label>
+        <input type="text" name="sub_test_type" id="modalSubTestType" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label for="modalPrice" class="form-label">Price:</label>
+        <input type="text" name="price" id="modalPrice" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="modalDescription" class="form-label">Description:</label>
+        <input type="text" name="description" id="modalDescription" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label for="modalSampleType" class="form-label">Sample Type:</label>
+        <input type="text" name="sample_type" id="modalSampleType" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label for="modalTestDuration" class="form-label">Test Duration:</label>
+        <input type="text" name="test_duration" id="modalTestDuration" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label for="modalPreparationInstructions" class="form-label">Preparation Instructions:</label>
+        <input type="text" name="preparation_instructions" id="modalPreparationInstructions" class="form-control" >
+    </div>
+    <div class="mb-3">
+        <label>Is Active:</label>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="is_active" id="modalIsActiveYes" value="true">
+            <label class="form-check-label" for="modalIsActiveYes">Yes</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="is_active" id="modalIsActiveNo" value="false">
+            <label class="form-check-label" for="modalIsActiveNo">No</label>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+</div>
+    </div>
+</div>
+
+</div>
+<br>
+<script type="text/javascript">
+function Update(button) {
+    var modalId = document.getElementById("modalId");
+    var modalTestType = document.getElementById("modalTestType");
+    var modalSubTestType = document.getElementById("modalSubTestType");
+    var modalPrice = document.getElementById("modalPrice");
+    var modalDescription = document.getElementById("modalDescription");
+    var modalSampleType = document.getElementById("modalSampleType");
+    var modalTestDuration = document.getElementById("modalTestDuration");
+    var modalPreparationInstructions = document.getElementById("modalPreparationInstructions");
+    var modalIsActiveYes = document.getElementById("modalIsActiveYes");
+    var modalIsActiveNo = document.getElementById("modalIsActiveNo");
+    
+    // Get the LabTest data from the data attributes
+    var ids = button.getAttribute("data-ids");
+    console.log(ids)
+    var testType = button.getAttribute("data-test-type");
+    var subTestType = button.getAttribute("data-sub-test-type");
+    var price = button.getAttribute("data-price");
+    var description = button.getAttribute("data-description");
+    var sampleType = button.getAttribute("data-sample-type");
+    var testDuration = button.getAttribute("data-test-duration");
+    var preparationInstructions = button.getAttribute("data-preparation-instructions");
+    var isActive = button.getAttribute("data-is-active");
+    var isActives = button.getAttribute("data-is-actives");
+
+    modalId.value = ids;
+    modalTestType.value = testType;
+    modalSubTestType.value = subTestType;
+    modalPrice.value = price;
+    modalDescription.value = description;
+    modalSampleType.value = sampleType;
+    modalTestDuration.value = testDuration;
+    modalPreparationInstructions.value = preparationInstructions;
+    
+    // Set the appropriate radio button for "Is Active"
+    if (isActive === "true") {
+        modalIsActiveYes.checked = true;
+    } else {
+        modalIsActiveNo.checked = true;
+    }
+    
+    // Open the modal
+    var updateModal = new bootstrap.Modal(document.getElementById("updateModal"));
+    updateModal.show();
+}
+
+function delete_modal(button){
+
+    var modalId = document.getElementById("modalId");
+    var id = button.getAttribute("data-id");
+    console.log(id);
+    modalId.value = id;
+
+     // Open the modal
+    var deleteModal = new bootstrap.Modal(document.getElementById("deleteModal"));
+    deleteModal.show();
+
+}
+</script>
+
+</div>
+{%endblock%}
+

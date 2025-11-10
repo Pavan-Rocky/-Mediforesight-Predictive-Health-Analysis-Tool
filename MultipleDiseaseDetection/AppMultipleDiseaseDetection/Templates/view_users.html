@@ -1,0 +1,58 @@
+{% extends 'Base.html'%}
+{% block content%}
+{% if messages %}
+
+{% for message in messages %}
+{% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+{% endfor %}
+
+{% endif %}
+{%load static%}
+<div style="background-image:  url('/media/bg1.jpg'); background-repeat:no-repeat;background-size:cover;  height:750px; width:100%;">
+<br>
+
+
+
+
+
+
+
+
+
+
+
+<div class="container" style="background-color:white;height: 650px;">
+    <h3 style="text-align:center;">User Details</h3>
+    <table class="table table-hover table-stripped">
+        <thead>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+           
+            <th>State</th>
+            <th>City</th>
+            <th>Address</th>
+
+        </thead>
+
+        <tbody>
+            {% for i in data%}
+            <tr>
+                <td>{{i.Name}}</td>
+                
+                <td>{{i.Phone}}</td>
+                <td>{{i.Email}}</td>
+                              <td>{{i.City}}</td>
+                <td>{{i.State}}</td>
+                <td>{{i.Address}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+    
+
+    
+</div>
+{% endblock %}

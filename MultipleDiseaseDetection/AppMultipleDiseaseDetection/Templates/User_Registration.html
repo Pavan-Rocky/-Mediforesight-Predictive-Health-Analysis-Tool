@@ -1,0 +1,99 @@
+{% extends 'base.html'%}
+    {% block content%}
+
+
+
+
+{% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+<div style="background: url('/media/bg1.jpg'); background-repeat:no-repeat;background-size:cover;  height:950px; width: 100%;">
+<br><br><br><br><br><br>
+ <div class="container"  style="background: rgba(44, 130, 201, 0.6);padding-left:10px;width:100%;border-radius:10px;" >
+  <br><br>
+  <h2 style="color:white;text-align: center;">Registeration</h3>
+
+    <br>
+    <br>
+    <form method="POST" action="/User_Registration/" enctype="multipart/form-data">
+      {% csrf_token %}
+  <div class="row">
+   <div class="form-floating col-md-6">
+      <input type="text" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Name" placeholder="1.0" step="0.01" min="0" max="10" >
+      <label for="floatingSelectGrid" style="height:50px;font-size:small;color:black;">Full Name</label>
+    </div>
+   <div class="form-floating col-md-3" >
+     <input type="number" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Phone" placeholder="1.0"  >
+  <label for="floatingInput" style="height:50px;font-size:small;">Phone number</label>
+    </div>
+  <div class="form-floating col-md-3" >
+     <input type="email" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Email" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">Email Address</label>
+    </div>
+
+  </div>
+  <br>
+  <br>
+   <div class="row">
+ 
+    <div class="form-floating col-md-6" >
+     <input type="text" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Address" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">Address</label>
+    </div>
+   <div class="form-floating col-md-3" >
+     <input type="text" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="State" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">State</label>
+    </div>
+    <div class="form-floating col-md-3" >
+     <input type="text" style="height:50px;border-radius:10px;background-color: white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="City" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">City</label>
+    </div>
+
+  </div>
+  <br>
+  <br>
+   <div class="row">
+   	 <div class="form-floating col-md-3" >
+     
+    </div>
+     <div class="form-floating col-md-3" >
+     <input type="text" style="height:50px;border-radius:10px;background-color:white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Username" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">Username</label>
+    </div>
+    <div class="form-floating col-md-3" >
+     <input type="password" style="height:50px;border-radius:10px;background-color:white;" class="form-control" id="floatingInput" placeholder="name@example.com" name="Password" placeholder="1.0" step="0.01" min="0" max="10" >
+  <label for="floatingInput" style="height:50px;font-size:small;">Password</label>
+    </div>
+     <div class="form-floating col-md-3" >
+    
+    </div>
+</div>
+<br><br>
+  <div class="row">
+   
+ <center><button type="submit" style="height:50px;width:100px;border-radius:10px;" class="btn btn-light"><b>SUBMIT</b></button></center>
+
+
+
+ <br>
+ <br>
+  </div>
+   <br>
+ <br>
+  </div>
+
+</form>
+
+</div>
+    
+</div>
+
+
+
+
+     {% endblock%}
